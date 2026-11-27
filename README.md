@@ -1,4 +1,3 @@
-
 # Practicum
 Лаборатория Embedded Systems & Software Engineering.
 
@@ -8,6 +7,7 @@
 - GCC - инструментарий разработчика
 - LUFA-USB
 - STM32-ARM Cortex-M
-- Linux - операцион�ые системы
+- Linux - операционные системы
 - Tests - тестирование и практика
 - V-USB - программный USB для AVR
+
