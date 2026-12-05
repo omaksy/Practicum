@@ -4,6 +4,7 @@
 .device atiny85
 .list
 .def timer, r17
+.def iner_timer, r18
 .section .text
 
 rjmp Init
@@ -15,10 +16,12 @@ Init:
 led_on:
     sbi PortB, 0; on
     ldi timer, 255
-    call timing
+    ldi iner_timer, 255
+    rcall timing
     cbi PortB, 0; off
     ldi timer, 255
-    call timing
+    ldi iner_timer, 255
+    rcall timing
     rjmp led_on
 
 ; subprogram
@@ -32,7 +35,22 @@ timing: ;creat time delay
     nop
     nop
     nop
+    rcall iner_timing
     dec timer
-    cpi timer, 0
     brne timing
+    ret
+
+; iner subprogram
+iner_timing: ;creat time delay
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    dec iner_timer
+    brne iner_timing
     ret
