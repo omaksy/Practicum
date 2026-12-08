@@ -10,6 +10,8 @@
 rjmp Init
 
 Init:
+    ldi r16, LOW(RAMED)
+    out SPL, r16
     ldi r16, 0b0000001
     out ddrb, r16 
 
