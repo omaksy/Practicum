@@ -1,7 +1,7 @@
-; Practical exercisr No2. GPIO
+; Practical exercise No2. GPIO
 ; 03.12.2026
-; ATiny85
-.device atiny85
+; ATtiny85
+.device attiny85
 .list
 .def timer, r17
 .def iner_timer, r18
@@ -27,7 +27,7 @@ led_on:
     rjmp led_on
 
 ; subprogram
-timing: ;creat time delay
+timing: ;create time delay
     nop
     nop
     nop
