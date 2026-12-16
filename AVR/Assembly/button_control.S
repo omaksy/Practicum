@@ -20,8 +20,8 @@
 
 rjmp Init
 Init:
-    ldi r16, 0b0000001 ;PB1 - input btn
-    out DDRB, r16 ;PB0 - output LED
+    ldi r16, 0b0000001 ;PB0-output LED
+    out DDRB, r16 ;PB1 - input btn
     sbi PortB, pullup ;LED out pullup
     ldi r16, LOW(RAMEND)
     out SPL, r16
