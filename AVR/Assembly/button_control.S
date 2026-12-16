@@ -38,7 +38,8 @@ Btn_switch_off: ; st-by to LED off
     sbic PinB, BTN_PIN
     rjmp Btn_switch_off
     rcall shake_time     ;3
-    sbic PinB, BTN_PIN                     rjmp Btn_switch_off
+    sbic PinB, BTN_PIN 
+    rjmp Btn_switch_off
     rjmp LEDoff
 
 LEDon: ;LED lighting
