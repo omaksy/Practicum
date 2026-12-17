@@ -1,4 +1,4 @@
-;Exercise No1. Botton controll. GPIO
+;Exercise No1. Button control. GPIO
 ;12.12.2026
 ;ATtiny85
 ;1 MHz
