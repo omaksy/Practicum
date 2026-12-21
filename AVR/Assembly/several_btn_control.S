@@ -35,7 +35,6 @@ main:
     in r16, PinB
     mov r17, r16;use copy of r16
     lsr r17
-    rcall charge
     cpi r17, filtr_01
     breq Off
     cpi r17, filtr_02
