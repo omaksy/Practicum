@@ -32,41 +32,31 @@ Init:
     out SPL, r16
 
 main:
-    in r16, PORTB
+    in r16, PinB
+    mov r17, r16;use copy of r16
+    lsr r17
     rcall charge
-    sub r17, filtr_01
+    cpi r17, filtr_01
     breq Off
-    rcall charge
-    sub r17, filtr_02
+    cpi r17, filtr_02
     breq Off
-    rcall charge
-    sub r17, filtr_03
+    cpi r17, filtr_03
     breq Off
-    rcall charge
-    sub r17,filtr_04
+    cpi r17,filtr_04
     breq Off
-    rcall charge
-    sub r17, filtr_11
+    cpi r17, filtr_11
     breq On
-    rcall charge
-    sub r17, filtr_12
+    cpi r17, filtr_12
     breq On
-    rcall charge
-    sub r17, filtr_13
+    cpi r17, filtr_13
     breq On
-    rcall charge
-    sub r17, filtr_14
+    cpi  r17, filtr_14
     breq On
     rjmp main
-
-charge:
-    mov r17, r16
-    lsr r17
-    ret
 
 Off:
-    sbic PORTB, LED
+    cbi PORTB, LED
     rjmp main
 On:
-    sbis PORTB, LED
+    sbi PORTB, LED
     rjmp main
