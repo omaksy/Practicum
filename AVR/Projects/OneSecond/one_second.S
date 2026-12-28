@@ -7,12 +7,15 @@
 ;****************"""""""""""""""""""""
 
 .nolist
-.def attiny85
+.dev attiny85
 .def temp = r18
 .def int_count = r16
 .def seconds = r17
 .list
 .segment .text
+
+.org RESET
+rjmp Init
 
 .org OVF0addr
 rjmp TIMER0_OVF
@@ -22,11 +25,14 @@ Init:
     ldi r18, 0b00000000
     out DDRB, r18; pb2 as out
     sbi PortB, 2; pull up pb2
-    ldi r18, (1<<TOIE0)
-    out TIMSK, r18; TCNT0 actiwated
+    ldi temp, (1<<TOIE0)
+    out TIMSK, temp; TCNT0 actiwated
+    ldi temp, 0b00000111;rising edge
+    out TCCR0B, temp;ext.clk.
+    clr int_count
+    clr seconds
+    clr temp
     ldi r18, LOW(RAMEND)
-    out SPL, r18
-    ldi r18, HI(RAMEND)
     out SPL, r18
 
 MAIN:
@@ -41,7 +47,7 @@ NOT_ONE_SECOND:
     rjmp MAIN; return to scanning pb2
     ;and to main program
 
-TIME0_OVF:
+TIMER0_OVF:
     push temp; save reg. content
     in   temp,SREG; save stat.reg.cont
     push temp; ent in to stack
