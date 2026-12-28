@@ -7,7 +7,7 @@
 ;****************"""""""""""""""""""""
 
 .nolist
-.dev attiny85
+.device attiny85
 .def temp = r18
 .def int_count = r16
 .def seconds = r17
@@ -20,20 +20,20 @@ rjmp Init
 .org OVF0addr
 rjmp TIMER0_OVF
 
-rjmp Init
 Init:
-    ldi r18, 0b00000000
-    out DDRB, r18; pb2 as out
+    clr int_count
+    clr seconds
+    clr temp
+    out DDRB, temp; pb2 as out
     sbi PortB, 2; pull up pb2
     ldi temp, (1<<TOIE0)
     out TIMSK, temp; TCNT0 actiwated
     ldi temp, 0b00000111;rising edge
     out TCCR0B, temp;ext.clk.
-    clr int_count
-    clr seconds
-    clr temp
-    ldi r18, LOW(RAMEND)
-    out SPL, r18
+    ldi temp, HIGH(RAMEND)
+    out SPH, temp
+    ldi temp, LOW(RAMEND)
+    out SPL, temp
 
 MAIN:
     cli; disable interrups
